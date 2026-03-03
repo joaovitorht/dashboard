@@ -12,6 +12,7 @@
   "dependencies": {
     "@sidebase/nuxt-auth": "^1.2.0",
     "axios": "^1.13.5",
+    "next-auth": "^4.21.1",
     "nuxt": "^4.3.1",
     "pg": "^8.19.0",
     "vue": "^3.5.28",

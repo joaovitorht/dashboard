@@ -11,7 +11,8 @@
     <div class="bg-white p-8 rounded-2xl shadow-lg w-96">
       <form @submit.prevent="registrar">
         <button
-            type="submit"
+            type="button"
+            @click="loginComGoogle"
             class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition"
         >
           Entrar com Google
@@ -24,10 +25,16 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
+import { useAuth } from '#imports'
 
 
 // Status da API
 const apiStatus = ref('Carregando...')
+const { signIn } = useAuth()
+
+const loginComGoogle = async () => {
+  await signIn('google', {callbackUrl: '/dashboard'})
+}
 
 // Chamada automática da API ao carregar a página usando Axios
 onMounted(async () => {
