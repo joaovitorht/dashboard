@@ -12,7 +12,7 @@
         <!-- Foto do usuário -->
         <img
             v-if="session?.user?.image"
-            :src="session.user.image"
+            :src="session.user.image + '?sz=200'"
             class="w-12 h-12 rounded-full border"
         />
 
